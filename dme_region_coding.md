@@ -19,9 +19,9 @@ The complete region selection logic then looks like this (closed means short-cir
 | Region | Altitude connector | Code plug | 25h.6 | T0 |
 |-----------|-----------|-----------
 | USA etc. | open (closed above 3000ft) | open | 0 | 0 |
-| RoW | 1.8k | open | 1 | |0 |
+| RoW | 1.8k | open | 1 | 0 |
 | CA/Japan | open | closed | 0 | 1 |
-| Switzerland/Sweden | 1.8k | closed | | 1 | | 1 | 
+| Switzerland/Sweden | 1.8k | closed | | 1 | 1 | 
 
 From this it's easy to see that the altitude switch is not compatible with the RoW setup, i.e. having no cat/O2, since the altitude switch needs to be closed to trigger the high altitude adjustment, but that would interfere with RoW map selection. 
 
@@ -142,7 +142,7 @@ X1d1f:
 	ljmp	X0a65
 ```
 
-The logic here selects Map 65 as an alternate of Map 62 if T0 (code plug) is set. Of course the entire lambda routine is skipped if 25h.6 is set (1.8k impedance adapter), therefore T0 being set at this point corresponds to the CA/Japan region (see the table at the beginning of this article). The code block at 0A65 subsequently looks up the next two consecutive maps, so if the code plug is absent these will be 63 and 64, but if it's present, they will be 66 and 67. In fact only 64/67 are different - these are the maps for the changed/not lean condition. 
+The logic here selects Map 65 as an alternate of Map 62 if T0 (code plug) is set. Of course the entire lambda routine is skipped if 25h.6 is set (1.8k impedance adapter), therefore T0 being set at this point corresponds to the CA/Japan region (see the table at the beginning of this article). The code block at 0A65 subsequently looks up the next two consecutive maps, so if the code plug is absent these will be 63 and 64, but if it's present, they will be 66 and 67. In fact only 64/67 are different - these are the maps for the [changed/not lean condition](dme_lambda_overview.md). 
 
 There is one more way in which alternate maps can be selected: the cold start flags 25h.4 and 25h.5. These two flags record whether or not the temperature was below 15C when the car was started - but this only happens when 25h.6 is not set, i.e. only for catalytic coverted equipped cars. The warmup fuel and ignition timing are adjusted based on the setting of these cold start flags. 
 
@@ -153,6 +153,8 @@ In addition to the 25h.6 and t0 flags, the cold-start flags 25h.4 and 25h.5 are 
 Here's a list of the maps that actually differ across the different regions for the 951 and 944 8v NA cars, along with their actual raw locations. Note that in some cases, the different region's maps are just pointers to the same data as the US map. In other regions, they have their own separate definitions, but neverthless contain the same data. In still other cases, they really are different. 
 
 For more info on maps and their useage, see the Maps section of the [main DME memory map article](https://jhnbyrn.github.io/951-KLR-PAGES/dme_memory_map.html#maps).
+
+In the tables below, "differs" means the region's map differs from the US version which I'm taking as the baseline map, and the hexidecimal value after the @ symbol is the map's actual location (see the explanation of [how Motronic map lookups work](dme_map_locations.md) if that doesn't make sense). 
 
 ### 951
 

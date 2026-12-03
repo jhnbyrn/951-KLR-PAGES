@@ -30,18 +30,18 @@ Here's how the various regions are coded using the code plug and impedance adapt
 
 | Region | Altitude connector | Code plug |
 |-----------|-----------|-----------
-| USA etc. | altitude switch | nothing |
+| USA etc. | altitude switch, or nothing | nothing |
 | RoW | impedance adapter | nothing |
-| CA/Japan | altitude switch | code plug installed |
+| CA/Japan | altitude switch, or nothing | code plug installed |
 | Switzerland/Sweden | impedance adpater | code plug installed |
 
 ## Which region should I code my car to?
 
 The really short answer to this is: whichever region it was originally sold in. However, these cars are old and have been around the block so to speak, so it's definitely possible that the car no longer matches the original region's configuration. 
 
-Let's get one thing out of the way: if you are looking for ways to upgrade the car, you should know that there are no performance gains waiting to be unlocked by means of the region coding. __The fuel and timing maps for wide-open-throttle are identical for all regions.__
+Let's get one thing out of the way: if you are looking for ways to upgrade the car, you should know that there are no performance gains waiting to be unlocked by region coding. __The fuel and timing maps for wide-open-throttle are identical for all regions.__
 
-But you should ideally set the region coding to match the car's *actual* configuration. 
+Ideally you should set the region coding to match the car's *actual* configuration. 
 
 There's a complete list of which maps are region-dependent in the code walkthough article (linked at the top of this article). 
 

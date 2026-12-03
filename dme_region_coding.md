@@ -2,6 +2,8 @@
 
 ## Overview
 
+There's a [simple overview of 944 region coding](dme_region_coding_overview.md) without the technical details - this article will explore the code that implements the region coding and other techinical stuff. 
+
 The 944 Turbo DME comes with special maps and other options for a total of four different "regions". The regions listed in the Porsche documentation are:
 
 * USA (excluding California)/Canada/Australia/RoW with optional catalytic coverter/O2 sensor

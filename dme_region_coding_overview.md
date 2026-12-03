@@ -1,6 +1,6 @@
 # DME region coding overview
 
-All 944 models came equipped with fuel maps and other software features that were specific to certain *regions*. These are roughly speaking geographic regions, but not with a few exceptions. 
+All 944 models came equipped with fuel maps and other software features that were specific to certain *regions*. These are roughly speaking geographic regions, but with a few exceptions. 
 
 You can read the details of how this is implemented, with code examples and map details [here](dme_region_coding.md). 
 
@@ -24,7 +24,7 @@ In fact there the real situation was a bit more nuanced than that - the catalyti
 * RoW without catalytic converter/O2 sensor
 * Switzerland/Sweden (catalytic converter not required, but stricter emissions limits applied)
 
-Even with these subtelties, it's pretty safe to refer to cat-equipped cars as "US cars" etc, since RoW cars that came with a cat should be configured more or less identically. 
+Even with these subtleties, it's pretty safe to refer to cat-equipped cars as "US cars" etc, since RoW cars that came with a cat should be configured more or less identically. 
 
 Here's how the various regions are coded using the code plug and impedance adapter:
 
@@ -43,20 +43,22 @@ Let's get one thing out of the way: if you are looking for ways to upgrade the c
 
 But you should ideally set the region coding to match the car's *actual* configuration. 
 
+There's a complete list of which maps are region-dependent in the code walkthough article (linked at the top of this article). 
+
 ### Cars with catalytic converters
 
 Probably the single most important thing to say is that if your car has a catalytic converter, then it *must* have an O2 sensor, and it must run in the appropriate mode, i.e. like a US car, with closed loop fuel control. Not only will the catalytic converter not work properly without this, it may get damaged. 
 
 This configuration is achieved simply by omitting the impedance adapter. Cars that came this way generally had an altitude switch in place of the impedance adapter, so if your car has that switch and it's plugged in, you should be good to go. If that switch isn't present or isn't plugged in and you want to keep it like that for some reason, then just make sure there is nothing else plugged into the connector on the harness. The altitude switch is either open (sea level) or closed (above 3000ft). Both the open and closed conditions of the alititude switch are seen as the same by the DME for region coding purposes. 
 
-To meet California/Japan standards, the code plug should be installed on these cars. This will result in the same fuel and timing maps being used as the generaly US configuration, but the lamnda control is slightly different. 
+To meet California/Japan standards, the code plug should be installed. This will result in the same fuel and timing maps being used as the general US configuration, but the lambda control is slightly different. 
 
 ### Cars without catalytic converters
 If the car doesn't have a cat, then it doesn't make much sensse for it to have an O2 sensor. Nevertheless such cars do exist in the wild. It's hard to belive they came that way originally, but since they're out there now we might as well discuss this situation. You can safely run the car in either US or RoW modes in this case. To run in RoW mode, unplug the altitude switch and install a 1.8k resistor in its place. I don't know if the original impedance adapters are avaialble, but all you need is the resistor in a suitable connector housing. 
 
 If you run an O2 sensor equipped car in RoW mode, the sensor will be ignored and the car will run in open loop mode all the time. There's no need to uplug or remove the sensor in this case.
 
-Cars that have no cat and no O2 sensor should simply run in RoW mode, i.e. with the imedpance adapter and no code plug. The part throttle fuel map for closed loop mode (i.e. cat/O2 equipped cars) is richer. Normally the AFR is pulled back in the lean direction to the ideal AFR by the closed loop control. Therefore a car with no O2 sensor will run rich at part throttle if the impedance adapter is not installed. 
+Cars that have no cat and no O2 sensor should simply run in RoW mode, i.e. with the impedance adapter. The part throttle fuel map for closed loop mode (i.e. cat/O2 equipped cars) is richer. Normally the AFR is pulled back in the lean direction to the ideal AFR by the closed loop control. Therefore a car with no O2 sensor will run rich at part throttle if the impedance adapter is not installed. 
 
 The RoW part throttle fuel map is already set to the correct AFR without the need for closed loop correction.
 

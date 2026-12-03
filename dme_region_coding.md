@@ -21,7 +21,7 @@ The complete region selection logic then looks like this (closed means short-cir
 | USA etc. | open (closed above 3000ft) | open | 0 | 0 |
 | RoW | 1.8k | open | 1 | 0 |
 | CA/Japan | open | closed | 0 | 1 |
-| Switzerland/Sweden | 1.8k | closed | | 1 | 1 | 
+| Switzerland/Sweden | 1.8k | closed | 1 | 1 | 
 
 From this it's easy to see that the altitude switch is not compatible with the RoW setup, i.e. having no cat/O2, since the altitude switch needs to be closed to trigger the high altitude adjustment, but that would interfere with RoW map selection. 
 

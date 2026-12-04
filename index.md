@@ -94,6 +94,10 @@ In the reference section I've provided a few notes on how to read 8048 series co
 
 * [Fuel cutoff code](dme_fuel_cut_code.md) *A code walkthrough for fuel cutoffs*
 
+* [Region coding overview](dme_region_coding_overview.md) *A brief overview of the differences between different region configurations*
+
+* [Region coding code walkthrough](dme_region_coding.md) *A detailed look at how region coding is implemented in the DME code, along with a list of affected maps*
+
 * [DME Memory map](dme_memory_map.md) *A master list of all known variables, constants, flags and maps used in the DME (ongoing)*
 
 

@@ -98,6 +98,8 @@ In the reference section I've provided a few notes on how to read 8048 series co
 
 * [Region coding code walkthrough](dme_region_coding.md) *A detailed look at how region coding is implemented in the DME code, along with a list of affected maps*
 
+* [Cold/Warm start flags](dme_cold_start_flags.md) *Here we explore the cold-start flags and the effect they have on the warmup strategy for emissions control*
+
 * [DME Memory map](dme_memory_map.md) *A master list of all known variables, constants, flags and maps used in the DME (ongoing)*
 
 

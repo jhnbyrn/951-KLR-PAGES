@@ -28,11 +28,11 @@ That's the big picture - the remainder of this article will concentrate of the i
 
 ## Setting the cold start flags
 
-The relevant routine is called just after the [region coding](dme_region_coding.md) routine. It handles both setting and clearing of the cranking flag 23h.2, and setting the cold start flags when appropriate. The cranking flag it used many times throughout the code for fuel, timing etc. 
+The relevant routine is called just after the [region coding](dme_region_coding.md) routine. It handles both setting and clearing of the *cranking flag* 23h.2, and setting the cold start flags when appropriate. The cranking flag it used many times throughout the code for fuel, timing etc. 
 
-The code is shown below along with a pseudo-code translation afterwards. Here's a quick explanation of what it does: the first block checks if rpm is above 160. If so, then it might be time to clear the *cranking flag* 23h.2  - this is done based on the temperature-dependent threshold from Map 3. 
+The code is shown below along with a pseudo-code translation afterwards. Here's a quick explanation of what it does: the first block checks if rpm is above 160. If so, then it might be time to clear the cranking flag - this is done based on the temperature-dependent threshold from Map 3. 
 
-If the rpm is not above 160, or it is but it's not quite time to clear the cranking flag, then we proceed to the block that sets cranking flag and the cold start flags. 
+If the rpm is not above 160, (or it is but it's not quite time to clear the cranking flag), then we proceed to the block that sets cranking flag and the cold start flags. 
 
 After setting the cranking flag, we check if 20h.7 is set. This flag is the master switch for lambda control; if it's not set then we're not doing lamnda control. The usual reason for this would be that the DME is region coded as RoW (see the region coding article linked above for more info on this). In the event that 20h.7 isn't set, both cold start flags are cleared. 
 

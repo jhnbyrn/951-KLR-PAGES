@@ -2,7 +2,7 @@
 
 The 944 came out at a time when emissions standards in the US were getting stricter but were still much looser than today (late 2026). One thing in particular that was different back then was that cars were only required to meet emissions standards at fairly warm temperatures. I believe tests were done at or above 20C.
 
-The DME software has a specific emissions control strategy that targets the test conditions. This strategy is activated if the engine temperature is above a threshold of roughly 15C when the car is started. A pair of flags are set within the code that serve as a record of whether or not the engine was above this temperature when it was started, and if it was, then certain changes are made to the [fuel](dme_fuel_enrichments_overview.md) and [timing](dme_timing_calculation_overview.md) warmup adjustments. The flags are 25h.4 and 25h.5 (more details below). 
+The DME software has a specific emissions control strategy that targets the test conditions. This strategy is activated if the engine temperature is above a threshold of roughly 15C when the car is started. A pair of flags are set within the code that serve as a record of whether or not the engine was above this temperature during cranking, and if it was, then certain changes are made to the [fuel](dme_fuel_enrichments_overview.md) and [timing](dme_ignition_timing_calculation_overview.md) warmup adjustments. The flags are 25h.4 and 25h.5 (more details below). 
 
 To be clear, these changes are still applied at a range of temperatures that go far above this 15C threshold. They don't depend on whether the engine temperature is above that threshold or not - they only depend on whether it was above that threshold when it was started. So we can reasonably infer that these changes were intended to target a certain ambient temperature, and that target temperature seems to conincide closely with the temperature where cars were required to meet emissions standards, with a few degrees of headroom (around 5c). 
 
@@ -12,7 +12,7 @@ This special warm-start strategy consists of three changes:
 * part-throttle ignition timing is retarted by about 10 degrees at 16C
 * closed loop lambda control is activated at 21C (instead of the 55C target used for cold starts, i.e. below 15C)
 
-The graphs below illustrate these details - note that the timing graph here compares Maps 18 and 19, but Maps 20 and 21 are identical to 19. Map 18 is the special one for warm starts:
+The graphs below illustrate these details - note that the timing graph here compares Maps 18 (US warm start) and 19 (RoW), but Map 20 (US cold start) is identical to 19, so I just re-used the image I already had from the timing article linked above. Map 18 is the special one for warm starts:
 
 ![](images/dme_fuel_calculation/engine_temp_maps_43_45_overlay_1.png)
 
